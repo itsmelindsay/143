@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>For My Love 💜</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#975feb;
+      --pink:#300930;
+      --rose:#c544df;
+      --lav:#a78bfa;
+      --ink:#32263a;
+      --card:#ffffff;
+      --muted:#7a6b7f;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0; padding:0; background:var(--bg); color:var(--ink); font-family:Poppins, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";}
+    a{color:var(--rose); text-decoration:none}
+    img{max-width:100%; height:auto; border-radius:1rem}
+    header{
+      position:relative; overflow:hidden; text-align:center; padding:8rem 1rem 6rem; color:#fff;
+      background: radial-gradient(1200px 600px at 50% -100px, #cb79eb 0%, #ac3bc0 60%, #d042ff 100%);
+      isolation:isolate;
+    }
+    .title{font-family:Pacifico, cursive; font-size:clamp(2.2rem, 6vw, 4.2rem); margin:0 0 .5rem}
+    .subtitle{opacity:.95; font-weight:300; letter-spacing:.5px}
+    header .btn{
+      display:inline-block; margin-top:1.5rem; background:#f7f5f5; color:var(--rose); padding:.9rem 1.2rem; border-radius:999px; font-weight:600; box-shadow:0 10px 30px rgba(0,0,0,.15);
+    }
+
+    /* Floating hearts background */
+    .hearts{position:absolute; inset:0; z-index:-1; overflow:hidden; opacity:.25}
+    .heart{position:absolute; bottom:-10vh; left:var(--x); width:var(--s); aspect-ratio:1; background:currentColor; color:#aa80ad; transform:rotate(45deg); filter:blur(0.2px);
+      animation:float calc(10s + var(--d)*1s) linear infinite;
+    }
+    .heart::before,.heart::after{content:""; position:absolute; inset:auto; width:100%; height:100%; background:currentColor; border-radius:50%}
+    .heart::before{left:-50%;}
+    .heart::after{top:-50%;}
+    @keyframes float{
+      0%{transform:translateY(0) rotate(45deg); opacity:.8}
+      100%{transform:translateY(-120vh) rotate(45deg); opacity:0}
+    }
+
+    /* Sections */
+    section{padding:4rem 1rem;}
+    .container{max-width:1000px; margin:0 auto}
+    .card{background:var(--card); border-radius:1.25rem; padding:2rem; box-shadow:0 10px 35px rgba(50,38,58,.08);}
+    .grid{display:grid; gap:1.5rem}
+    @media(min-width:800px){
+      .grid-2{grid-template-columns:1.1fr .9fr}
+      .grid-3{grid-template-columns:repeat(3,1fr)}
+    }
+
+    /* Love Letter */
+    .letter h2{font-family:Pacifico, cursive; font-size:2.2rem; color:var(--rose); margin-top:0}
+    .letter p{line-height:1.8;}
+    .signature{margin-top:1rem; font-weight:600}
+
+    /* Polaroids */
+    .polaroids{display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:1rem}
+    .polaroid{background:#fff; padding:1rem; border-radius:1rem; box-shadow:0 12px 25px rgba(0,0,0,.08); transform:rotate(var(--r)); transition:transform .25s ease, box-shadow .25s ease}
+    .polaroid:hover{transform:rotate(0deg) translateY(-4px); box-shadow:0 16px 35px rgba(0,0,0,.12)}
+    .caption{text-align:center; margin-top:.5rem; color:var(--muted); font-size:.95rem}
+
+    /* Reasons */
+    .reasons h3{margin:.2rem 0 1rem; color:var(--rose)}
+    .chip{display:inline-block; margin:.3rem; padding:.5rem .85rem; border-radius:999px; background:#ffe2ec; color:#8b4f64; font-weight:600; font-size:.95rem}
+
+    /* Timeline */
+    .timeline{position:relative; margin-left:.5rem}
+    .timeline::before{content:""; position:absolute; left:8px; top:0; bottom:0; width:2px; background:linear-gradient(var(--rose), var(--lav))}
+    .moment{position:relative; margin:0 0 1.4rem 2rem; padding-left:1rem}
+    .dot{position:absolute; left:-2px; top:.3rem; width:12px; height:12px; background:var(--rose); border:2px solid #fff; border-radius:50%; box-shadow:0 0 0 3px #ffd2e2}
+    .moment h4{margin:.1rem 0 .2rem}
+    .moment p{margin:.1rem 0; color:var(--muted)}
+
+    /* Footer */
+    footer{padding:2.5rem 1rem 3.5rem; text-align:center; color:#fff; background:linear-gradient(90deg, var(--rose), var(--lav))}
+    .footer-note{opacity:.95}
+
+    /* Sticky nav */
+    nav{position:sticky; top:0; z-index:10; backdrop-filter:saturate(1.2) blur(6px); background:rgba(255,255,255,.65); border-bottom:1px solid rgba(0,0,0,.05)}
+    nav .wrap{display:flex; align-items:center; justify-content:space-between; max-width:1000px; margin:0 auto; padding:.6rem 1rem}
+    .brand{font-family:Pacifico, cursive; color:var(--rose); font-size:1.25rem}
+    .navlinks a{margin-left:1rem; font-weight:600; color:var(--ink)}
+    .navlinks a:hover{color:var(--rose)}
+
+    /* Quote */
+    .quote{font-family:Pacifico, cursive; font-size:1.4rem; color:#8b4f64; text-align:center}
+
+    /* Cute switch */
+    .mood{display:flex; align-items:center; gap:.6rem; font-weight:600}
+    .toggle{appearance:none; width:58px; height:30px; background:#ffd8e6; border-radius:999px; position:relative; outline:none; cursor:pointer; transition:.25s ease}
+    .toggle::after{content:"💤"; position:absolute; left:4px; top:3px; width:24px; height:24px; background:#fff; border-radius:50%; display:grid; place-items:center; font-size:14px; transition:.25s ease}
+    .toggle:checked{background:#ffe9a8}
+    .toggle:checked::after{content:"✨"; transform:translateX(28px)}
+
+    /* Dark-ish mode when toggled */
+    .toggle:checked ~ main{filter:saturate(1.1) brightness(1.02)}
+
+    /* Buttons */
+    .btn-row{display:flex; flex-wrap:wrap; gap:.8rem}
+    .btn-soft{background:#ffe2ec; color:#8b4f64; border:none; padding:.7rem 1rem; border-radius:999px; font-weight:700}
+  </style>
+</head>
+<body>
+  <div class="hearts" aria-hidden="true">
+    <!-- Sprinkle of floating hearts (CSS generated shapes) -->
+    <div class="heart" style="--x:10%; --s:22px; --d:0"></div>
+    <div class="heart" style="--x:25%; --s:16px; --d:2"></div>
+    <div class="heart" style="--x:40%; --s:28px; --d:4"></div>
+    <div class="heart" style="--x:55%; --s:18px; --d:1"></div>
+    <div class="heart" style="--x:70%; --s:24px; --d:3"></div>
+    <div class="heart" style="--x:85%; --s:14px; --d:5"></div>
+  </div>
+
+  <header>
+    <h1 class="title">Hi, my Adi! 💜</h1>
+    <p class="subtitle">This website dedicated for <strong>you</strong>.</p>
+    <a href="#letter" class="btn">Open the love letter</a>
+  </header>
+
+  <nav>
+    <div class="wrap">
+      <div class="brand">L + T</div>
+      <div class="navlinks" role="navigation" aria-label="Primary">
+        <a href="#letter">Letter</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#reasons">Reasons</a>
+        <a href="#Click me">Click me</a>
+      </div>
+    </div>
+  </nav>
+
+
+  <main>
+    <section id="letter">
+      <div class="container grid grid-2 card letter">
+        <div>
+          <h2>My Letter to You</h2>
+          <p>
+            Dear Ads, 
+            I’ve been holding this in my heart, and I need to say it: I’m truly sorry. I know I hurt you, and that pain weighs heavily on me. If I could take back the moment, the words, or the silence—I would, without hesitation. You didn’t deserve that, and I regret it more than I can express.
+
+You mean the world to me. Your love is the light that guides me, the warmth that comforts me, and the strength that lifts me. I never want to be the reason you feel anything less than cherished. I know I made a mistake, and I’m not asking you to forget—but I’m hoping you’ll let me make it right.
+
+I love you deeply, endlessly, and truly. I wish for healing between us, for laughter to return, and for your heart to feel safe with mine again. I’ll be patient, I’ll be honest, and I’ll keep showing you that my love is real—not just in words, but in every action.
+
+I know you're tired. For what I've always done, you always forgive me, but I'm not grateful. I may not deserve your chance and forgiveness, but I don't think it's the end of the world. I'm just a person that can make mistakes, but I'm not tolerating myself. This time I have my own words.
+
+Please forgive me. Not because I’m asking, but because I’m ready to be better—for you, for us.
+          </p>
+          
+          <p class="signature">Forever yours,<br> <em>— Your Adi</em> ✍️</p>
+          <div class="btn-row" aria-hidden="true">
+            <a class="btn-soft" href="#reasons">See 10 Reasons</a>
+            <a class="btn-soft" href="#timeline">Our Moments</a>
+          </div>
+        </div>
+        <div>
+          <img src="couple.jpg" alt="A cute couple lay down on the grass"/>
+          <p class="caption">Just close your eyes and imagine this is us! 🥰</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="container card">
+        <h2 style="font-family:Pacifico; color:var(--ink); margin: top 1px;">Little Gallery</h2>
+        <p class="quote">“I said you're special- This is what I mean.”</p>
+        <div class="polaroids" style="margin-top:1rem">
+          <!-- Replace image URLs & captions with your own memories -->
+          <figure class="polaroid" style="--r:-2deg">
+            <img src="mirrorshot.png" alt="pic"/>✩♬ ₊˚.🎧⋆☾⋆⁺₊✧
+          </figure>
+          <figure class="polaroid" style="--r:1deg">
+            <img src="my adi.png" alt="cute"/>≽^•⩊•^≼
+          </figure>
+          <figure class="polaroid" style="--r:1deg">
+            <img src="sea.png" alt="sea"/>🪼⋆.ೃ࿔*:･
+          </figure>
+          <figure class="polaroid" style="--r:-2deg">
+            <img src="smile.png" alt="pretty smile"/>ִֶָ. ..𓂃 ִֶָ🦋་༘࿐
+          </figure>
+          <p>
+            I wish  I could explain your eyes, and how the sound of your voice gives me butterfies. 
+            How your smile makes my heart skip a beat and how every time I'm with you, I feel so complete.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="reasons">
+      <div class="container grid grid-2">
+        <div class="card">
+          <h2 style="font-family:Pacifico; color:var(--rose); margin-top:0">10 Reasons I Love You</h2>
+          <p class="reasons">
+            <span class="chip">Your laugh</span>
+            <span class="chip">Your eyes</span>
+            <span class="chip">Your kindness</span>
+            <span class="chip">Your Maturity</span>
+            <span class="chip">Your courage</span>
+            <span class="chip">Your patience</span>
+            <span class="chip">Your smile</span>
+            <span class="chip">Your yapping</span>
+            <span class="chip">Your silly dances</span>
+            <span class="chip">Your genuine heart</span>
+          </p>
+          <p style="color:var(--muted)">P.S. I keep finding more reasons every day. ✨</p>
+        </div>
+        <div class="card">
+          <h2 style="font-family:Pacifico; color:var(--rose); margin-top:0">A Wish for Us</h2>
+          <p>I wish our love never fades, may we choose to stay, may our relationship be healthy and strong, may our love continue to grow deeper with each passing day, may we forgive and respect each other, and be generous and calm whenever we have problems. I wish to always make you happy, and may you give me one last chance to change and prove to you that I want to pursue you starting today.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="Click me">
+      <div class="container card">
+        <h2 style="font-family:Pacifico; color:var(a--rose); margin-top:0">A virtual gift</h2>
+            <img src="flowers.jpg" alt="pic"/>
+            <p>I know your favorite flowers are tulips, hahaha. I remember, but I find it cute about this pic of a cat holding flowers.</p>
+            <img src="fries.jpg" alt="pic"/>
+            <p>I promise, soon I'll give it to you yung totoo na</p>
+
+            <div class="music-player">
+    <h2>Play and Listen</h2>
+    <audio controls>
+      <source src="pusong ligaw.mp4" type="audio/mpeg">
+      Your browser does not support the audio9 element.
+    </audio>
+  </div>
+
+  <footer>
+    <p class="footer-note">I made this with love and for <strong>LOVE</strong></p>
+  </footer>
+
+  <!-- If you want to change name initials in the nav brand, edit L + U above. -->
+</body>
+</html>
